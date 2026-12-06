@@ -1061,17 +1061,18 @@
 
     <div id="photoContainer" class="photo-display-container mode-stack">
       <div class="photo-card"><img src="images/J5.jpg" data-file="J5.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/j9.jpg" data-file="j9.heic" alt=""></div>
+      <div class="photo-card"><img src="images/j9.jpg" data-file="j9.jpg" alt=""></div>
       <div class="photo-card"><img src="images/j2.jpg" data-file="j2.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/j8.jpg" data-file="j8.heic" alt=""></div>
+      <div class="photo-card"><img src="images/j8.jpg" data-file="j8.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J4.jpg" data-file="J4.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J6.jpg" data-file="J6.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/J3.jpg" data-file="J3.heic" alt=""></div>
+      <div class="photo-card"><img src="images/J3.jpg" data-file="J3.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J10.jpg" data-file="J10.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/J1.jpg" data-file="J1.heic" alt=""></div>
-      <div class="photo-card"><img src="images/J12.jpg" data-file="J12.heic" alt=""></div>
+      <div class="photo-card"><img src="images/J1.jpg" data-file="J1.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/J12.jpg" data-file="J12.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/j13.jpg" data-file="j13.jpg" alt=""></div>
     </div>
   </section>
 
@@ -1174,7 +1175,7 @@
           <div id="tab-voyages" class="tab-panel">
             <div class="tab-mini-gallery">
               <div class="mini-photo-card">
-                <img src="images/j2.jpeg" data-file="j2.jpeg" alt="">
+                <img src="images/J66.jpeg" data-file="J66.jpeg" alt="">
               </div>
               <div class="mini-photo-card">
                 <img src="images/V1.jpeg" data-file="V1.jpeg" alt="">
@@ -1254,20 +1255,19 @@
         var rawFile = img.getAttribute('data-file');
         var dotIndex = rawFile.lastIndexOf('.');
         var baseName = dotIndex !== -1 ? rawFile.slice(0, dotIndex) : rawFile;
-        var ext = dotIndex !== -1 ? rawFile.slice(dotIndex + 1) : 'jpg';
+        var namesToTry = [baseName, baseName.toLowerCase(), baseName.toUpperCase()].filter(function(n, idx, arr) {
+          return n && arr.indexOf(n) === idx;
+        });
+        var extsToTry = ['jpg', 'jpeg', 'JPG', 'JPEG', 'png', 'PNG', 'webp', 'WEBP', 'heic', 'HEIC'];
 
-        var candidates = [
-          img.getAttribute('src'),
-          'images/' + baseName + '.jpg',
-          'images/' + baseName + '.jpeg',
-          'images/' + baseName.toLowerCase() + '.jpg',
-          'images/' + baseName.toLowerCase() + '.jpeg',
-          'images/' + baseName + '.' + ext,
-          'images/' + baseName + '.' + ext.toLowerCase(),
-          'images/' + baseName + '.' + ext.toUpperCase(),
-          baseName + '.jpg',
-          baseName + '.jpeg'
-        ].filter(function(item, pos, arr) {
+        var candidates = [img.getAttribute('src')];
+        namesToTry.forEach(function(n) {
+          extsToTry.forEach(function(e) {
+            candidates.push('images/' + n + '.' + e);
+            candidates.push(n + '.' + e);
+          });
+        });
+        candidates = candidates.filter(function(item, pos, arr) {
           return item && arr.indexOf(item) === pos;
         });
 
