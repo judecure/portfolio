@@ -295,6 +295,8 @@
       align-items: center;
       transition: all 0.5s ease;
       overflow: visible;
+      touch-action: pan-y;
+      user-select: none;
     }
     .photo-card {
       position: absolute;
@@ -305,9 +307,12 @@
       background-color: #eceae4;
       box-shadow: none;
       transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-      cursor: pointer;
+      cursor: grab;
       backface-visibility: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+    .photo-card:active {
+      cursor: grabbing;
     }
     .photo-card img {
       width: 100%;
@@ -315,6 +320,7 @@
       object-fit: cover;
       display: block;
       transition: transform 0.4s ease;
+      pointer-events: none;
     }
     .photo-display-container.mode-stack .photo-card {
       transform: translateX(0px) scale(0.62);
@@ -389,6 +395,8 @@
       min-height: auto;
       overflow: visible;
       width: 100%;
+      touch-action: auto;
+      user-select: auto;
     }
     .mode-grid .photo-card {
       position: relative;
@@ -398,6 +406,7 @@
       opacity: 1 !important;
       z-index: 1 !important;
       box-shadow: none;
+      cursor: pointer;
       transition: transform 0.4s ease, z-index 0.4s ease;
     }
     .mode-grid .photo-card:hover {
@@ -1048,18 +1057,18 @@
     </div>
 
     <div id="photoContainer" class="photo-display-container mode-stack">
-      <div class="photo-card" onclick="rotateStack(0)"><img src="images/J5.jpg" data-file="J5.jpg" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(1)"><img src="images/j9.jpg" data-file="j9.heic" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(2)"><img src="images/j2.jpg" data-file="j2.jpg" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(3)"><img src="images/j8.jpg" data-file="j8.heic" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(4)"><img src="images/J4.jpg" data-file="J4.jpg" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(5)"><img src="images/J6.jpg" data-file="J6.jpg" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(6)"><img src="images/J3.jpg" data-file="J3.heic" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(7)"><img src="images/J10.jpg" data-file="J10.jpg" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(8)"><img src="images/J1.jpg" data-file="J1.heic" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(9)"><img src="images/J12.jpg" data-file="J12.heic" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(10)"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
-      <div class="photo-card" onclick="rotateStack(11)"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/J5.jpg" data-file="J5.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/j9.jpg" data-file="j9.heic" alt=""></div>
+      <div class="photo-card"><img src="images/j2.jpg" data-file="j2.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/j8.jpg" data-file="j8.heic" alt=""></div>
+      <div class="photo-card"><img src="images/J4.jpg" data-file="J4.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/J6.jpg" data-file="J6.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/J3.jpg" data-file="J3.heic" alt=""></div>
+      <div class="photo-card"><img src="images/J10.jpg" data-file="J10.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/J1.jpg" data-file="J1.heic" alt=""></div>
+      <div class="photo-card"><img src="images/J12.jpg" data-file="J12.heic" alt=""></div>
+      <div class="photo-card"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
     </div>
   </section>
 
@@ -1273,7 +1282,7 @@
         };
       });
 
-      // Carrousel photos + mode grille (défilement 1 par 1 et continu sans pause au survol)
+      // Carrousel photos + mode grille (glisser/cliquer gauche ou droite + défilement continu sans pause au survol)
       const toggleBtn = document.getElementById('toggleGridBtn');
       const container = document.getElementById('photoContainer');
       const cards = document.querySelectorAll('.photo-card');
@@ -1281,6 +1290,8 @@
       let currentIndex = 0;
       let autoPlayTimer;
       let isGrid = false;
+      let dragStartX = null;
+      let hasSwiped = false;
 
       function updateStackClasses() {
         if (isGrid) return;
@@ -1326,6 +1337,12 @@
         updateStackClasses();
       }
 
+      function stepBackward() {
+        if (!cards.length) return;
+        currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+        updateStackClasses();
+      }
+
       function startAutoPlay() {
         stopAutoPlay();
         autoPlayTimer = setInterval(stepForward, 2000);
@@ -1335,12 +1352,64 @@
         if (autoPlayTimer) clearInterval(autoPlayTimer);
       }
 
-      window.rotateStack = function(_index) {
-        if (!isGrid) {
-          stepForward();
+      function beginDrag(clientX) {
+        if (isGrid) return;
+        dragStartX = clientX;
+        hasSwiped = false;
+      }
+
+      function moveDrag(clientX) {
+        if (isGrid || dragStartX === null) return;
+        const deltaX = clientX - dragStartX;
+        const threshold = 32;
+        if (Math.abs(deltaX) >= threshold) {
+          hasSwiped = true;
+          if (deltaX < 0) {
+            stepForward();
+          } else {
+            stepBackward();
+          }
           startAutoPlay();
+          dragStartX = clientX;
         }
-      };
+      }
+
+      function endDrag() {
+        dragStartX = null;
+      }
+
+      container.addEventListener('pointerdown', function(e) {
+        beginDrag(e.clientX);
+      });
+
+      container.addEventListener('pointermove', function(e) {
+        moveDrag(e.clientX);
+      });
+
+      container.addEventListener('pointerup', endDrag);
+      container.addEventListener('pointercancel', endDrag);
+
+      cards.forEach(function(card, index) {
+        card.addEventListener('click', function(e) {
+          if (isGrid) return;
+          if (hasSwiped) {
+            hasSwiped = false;
+            return;
+          }
+          const total = cards.length;
+          let offset = (index - currentIndex + total) % total;
+          if (offset > total / 2) {
+            offset -= total;
+          }
+          if (offset < 0) {
+            stepBackward();
+          } else {
+            stepForward();
+          }
+          startAutoPlay();
+          e.stopPropagation();
+        });
+      });
 
       toggleBtn.addEventListener('click', function() {
         isGrid = !isGrid;
