@@ -286,6 +286,34 @@
       background-color: #121212;
       color: #ffffff;
     }
+    .carousel-step-controls {
+      display: flex;
+      gap: 14px;
+      margin-top: 22px;
+      justify-content: center;
+      align-items: center;
+    }
+    .btn-step-carousel {
+      border: 1px solid rgba(18, 18, 18, 0.35);
+      background: transparent;
+      color: #121212;
+      padding: 7px 18px;
+      border-radius: 40px;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+    .btn-step-carousel:hover {
+      background-color: #121212;
+      border-color: #121212;
+      color: #faf9f6;
+    }
+    .photo-display-container.mode-grid + .carousel-step-controls {
+      display: none;
+    }
     .photo-display-container {
       position: relative;
       width: 100%;
@@ -1026,7 +1054,7 @@
 
     <section class="lp-hero-grid">
       <div class="lp-hero-img-box">
-        <img src="images/V1.jpeg" data-file="V1.jpeg" alt="">
+        <img src="images/v1.jpg" data-file="v1.jpg" alt="">
       </div>
 
       <div class="lp-hero-text">
@@ -1060,6 +1088,11 @@
       <div class="photo-card" onclick="rotateStack(9)"><img src="images/J12.heic" data-file="J12.heic" alt=""></div>
       <div class="photo-card" onclick="rotateStack(10)"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
       <div class="photo-card" onclick="rotateStack(11)"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
+    </div>
+
+    <div class="carousel-step-controls" aria-label="Défilement manuel du carrousel">
+      <button type="button" id="prevPhotoBtn" class="btn-step-carousel">← Précédent</button>
+      <button type="button" id="nextPhotoBtn" class="btn-step-carousel">Suivant →</button>
     </div>
   </section>
 
@@ -1248,11 +1281,10 @@
           'images/' + baseName + '.' + ext,
           'images/' + baseName + '.' + ext.toLowerCase(),
           'images/' + baseName + '.' + ext.toUpperCase(),
-          'images/' + baseName + '.jpeg',
           'images/' + baseName + '.jpg',
+          'images/' + baseName + '.jpeg',
           baseName + '.' + ext,
           baseName + '.' + ext.toLowerCase(),
-          baseName + '.jpeg',
           baseName + '.jpg'
         ].filter(function(item, pos, arr) {
           return arr.indexOf(item) === pos;
@@ -1272,8 +1304,10 @@
         };
       });
 
-      // Carrousel photos + mode grille (défilement continu sans pause au survol)
+      // Carrousel photos + mode grille (défilement 1 par 1 et continu sans pause au survol)
       const toggleBtn = document.getElementById('toggleGridBtn');
+      const prevBtn = document.getElementById('prevPhotoBtn');
+      const nextBtn = document.getElementById('nextPhotoBtn');
       const container = document.getElementById('photoContainer');
       const cards = document.querySelectorAll('.photo-card');
 
@@ -1319,27 +1353,51 @@
         });
       }
 
-      function nextSlide() {
+      function stepForward() {
+        if (!cards.length) return;
         currentIndex = (currentIndex + 1) % cards.length;
+        updateStackClasses();
+      }
+
+      function stepBackward() {
+        if (!cards.length) return;
+        currentIndex = (currentIndex - 1 + cards.length) % cards.length;
         updateStackClasses();
       }
 
       function startAutoPlay() {
         stopAutoPlay();
-        autoPlayTimer = setInterval(nextSlide, 2000);
+        autoPlayTimer = setInterval(stepForward, 2000);
       }
 
       function stopAutoPlay() {
         if (autoPlayTimer) clearInterval(autoPlayTimer);
       }
 
-      window.rotateStack = function(index) {
+      window.rotateStack = function(_index) {
         if (!isGrid) {
-          currentIndex = index;
-          updateStackClasses();
+          stepForward();
           startAutoPlay();
         }
       };
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function() {
+          if (!isGrid) {
+            stepBackward();
+            startAutoPlay();
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+          if (!isGrid) {
+            stepForward();
+            startAutoPlay();
+          }
+        });
+      }
 
       toggleBtn.addEventListener('click', function() {
         isGrid = !isGrid;
