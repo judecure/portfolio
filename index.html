@@ -294,7 +294,7 @@
       justify-content: center;
       align-items: center;
       transition: all 0.5s ease;
-      overflow: hidden;
+      overflow: visible;
     }
     .photo-card {
       position: absolute;
@@ -317,44 +317,69 @@
       transition: transform 0.4s ease;
     }
     .photo-display-container.mode-stack .photo-card {
-      transform: translateX(550px) scale(0.5);
-      opacity: 0;
-      z-index: 0;
+      transform: translateX(0px) scale(0.62);
+      opacity: 1;
+      z-index: 1;
     }
     .photo-display-container.mode-stack .photo-card.is-active {
       transform: translateX(0px) scale(1);
       opacity: 1;
-      z-index: 7;
+      z-index: 8;
     }
     .photo-display-container.mode-stack .photo-card.is-prev-1 {
-      transform: translateX(-140px) scale(0.92);
+      transform: translateX(-135px) scale(0.92);
       opacity: 1;
-      z-index: 6;
+      z-index: 7;
     }
     .photo-display-container.mode-stack .photo-card.is-next-1 {
-      transform: translateX(140px) scale(0.92);
+      transform: translateX(135px) scale(0.92);
+      opacity: 1;
+      z-index: 7;
+    }
+    .photo-display-container.mode-stack .photo-card.is-prev-2 {
+      transform: translateX(-250px) scale(0.84);
       opacity: 1;
       z-index: 6;
     }
-    .photo-display-container.mode-stack .photo-card.is-prev-2 {
-      transform: translateX(-270px) scale(0.82);
-      opacity: 1;
-      z-index: 5;
-    }
     .photo-display-container.mode-stack .photo-card.is-next-2 {
-      transform: translateX(270px) scale(0.82);
+      transform: translateX(250px) scale(0.84);
       opacity: 1;
-      z-index: 5;
+      z-index: 6;
     }
     .photo-display-container.mode-stack .photo-card.is-prev-3 {
-      transform: translateX(-390px) scale(0.72);
+      transform: translateX(-340px) scale(0.76);
+      opacity: 1;
+      z-index: 5;
+    }
+    .photo-display-container.mode-stack .photo-card.is-next-3 {
+      transform: translateX(340px) scale(0.76);
+      opacity: 1;
+      z-index: 5;
+    }
+    .photo-display-container.mode-stack .photo-card.is-prev-4 {
+      transform: translateX(-410px) scale(0.7);
       opacity: 1;
       z-index: 4;
     }
-    .photo-display-container.mode-stack .photo-card.is-next-3 {
-      transform: translateX(390px) scale(0.72);
+    .photo-display-container.mode-stack .photo-card.is-next-4 {
+      transform: translateX(410px) scale(0.7);
       opacity: 1;
       z-index: 4;
+    }
+    .photo-display-container.mode-stack .photo-card.is-prev-5 {
+      transform: translateX(-460px) scale(0.65);
+      opacity: 1;
+      z-index: 3;
+    }
+    .photo-display-container.mode-stack .photo-card.is-next-5 {
+      transform: translateX(460px) scale(0.65);
+      opacity: 1;
+      z-index: 3;
+    }
+    .photo-display-container.mode-stack .photo-card.is-far {
+      transform: translateX(0px) scale(0.6);
+      opacity: 1;
+      z-index: 2;
     }
     .photo-display-container.mode-grid {
       display: grid;
@@ -800,10 +825,14 @@
       }
       .photo-display-container.mode-stack .photo-card.is-prev-1 { transform: translateX(-80px) scale(0.9); }
       .photo-display-container.mode-stack .photo-card.is-next-1 { transform: translateX(80px) scale(0.9); }
-      .photo-display-container.mode-stack .photo-card.is-prev-2 { transform: translateX(-150px) scale(0.8); }
-      .photo-display-container.mode-stack .photo-card.is-next-2 { transform: translateX(150px) scale(0.8); }
-      .photo-display-container.mode-stack .photo-card.is-prev-3 { transform: translateX(-210px) scale(0.7); }
-      .photo-display-container.mode-stack .photo-card.is-next-3 { transform: translateX(210px) scale(0.7); }
+      .photo-display-container.mode-stack .photo-card.is-prev-2 { transform: translateX(-145px) scale(0.8); }
+      .photo-display-container.mode-stack .photo-card.is-next-2 { transform: translateX(145px) scale(0.8); }
+      .photo-display-container.mode-stack .photo-card.is-prev-3 { transform: translateX(-200px) scale(0.72); }
+      .photo-display-container.mode-stack .photo-card.is-next-3 { transform: translateX(200px) scale(0.72); }
+      .photo-display-container.mode-stack .photo-card.is-prev-4 { transform: translateX(-245px) scale(0.66); }
+      .photo-display-container.mode-stack .photo-card.is-next-4 { transform: translateX(245px) scale(0.66); }
+      .photo-display-container.mode-stack .photo-card.is-prev-5 { transform: translateX(-280px) scale(0.62); }
+      .photo-display-container.mode-stack .photo-card.is-next-5 { transform: translateX(280px) scale(0.62); }
       .mode-grid .photo-card {
         height: 220px;
       }
@@ -912,12 +941,16 @@
         width: 175px;
         height: 245px;
       }
-      .photo-display-container.mode-stack .photo-card.is-prev-1 { transform: translateX(-62px) scale(0.9); }
-      .photo-display-container.mode-stack .photo-card.is-next-1 { transform: translateX(62px) scale(0.9); }
-      .photo-display-container.mode-stack .photo-card.is-prev-2 { transform: translateX(-115px) scale(0.8); }
-      .photo-display-container.mode-stack .photo-card.is-next-2 { transform: translateX(115px) scale(0.8); }
-      .photo-display-container.mode-stack .photo-card.is-prev-3 { transform: translateX(-160px) scale(0.7); }
-      .photo-display-container.mode-stack .photo-card.is-next-3 { transform: translateX(160px) scale(0.7); }
+      .photo-display-container.mode-stack .photo-card.is-prev-1 { transform: translateX(-60px) scale(0.9); }
+      .photo-display-container.mode-stack .photo-card.is-next-1 { transform: translateX(60px) scale(0.9); }
+      .photo-display-container.mode-stack .photo-card.is-prev-2 { transform: translateX(-105px) scale(0.8); }
+      .photo-display-container.mode-stack .photo-card.is-next-2 { transform: translateX(105px) scale(0.8); }
+      .photo-display-container.mode-stack .photo-card.is-prev-3 { transform: translateX(-140px) scale(0.72); }
+      .photo-display-container.mode-stack .photo-card.is-next-3 { transform: translateX(140px) scale(0.72); }
+      .photo-display-container.mode-stack .photo-card.is-prev-4 { transform: translateX(-165px) scale(0.66); }
+      .photo-display-container.mode-stack .photo-card.is-next-4 { transform: translateX(165px) scale(0.66); }
+      .photo-display-container.mode-stack .photo-card.is-prev-5 { transform: translateX(-185px) scale(0.62); }
+      .photo-display-container.mode-stack .photo-card.is-next-5 { transform: translateX(185px) scale(0.62); }
       .mode-grid .photo-card {
         height: 185px;
       }
@@ -993,7 +1026,7 @@
 
     <section class="lp-hero-grid">
       <div class="lp-hero-img-box">
-        <img src="images/v1.jpg" data-file="v1.jpg" alt="">
+        <img src="images/V1.jpg" data-file="V1.jpg" alt="">
       </div>
 
       <div class="lp-hero-text">
@@ -1238,7 +1271,7 @@
         };
       });
 
-      // Carrousel photos + mode grille
+      // Carrousel photos + mode grille (défilement continu sans pause au survol)
       const toggleBtn = document.getElementById('toggleGridBtn');
       const container = document.getElementById('photoContainer');
       const cards = document.querySelectorAll('.photo-card');
@@ -1249,22 +1282,38 @@
 
       function updateStackClasses() {
         if (isGrid) return;
+        const total = cards.length;
         cards.forEach((card, i) => {
           card.className = 'photo-card';
-          if (i === currentIndex) {
+          let offset = (i - currentIndex + total) % total;
+          if (offset > total / 2) {
+            offset -= total;
+          }
+
+          if (offset === 0) {
             card.classList.add('is-active');
-          } else if (i === (currentIndex - 1 + cards.length) % cards.length) {
+          } else if (offset === -1) {
             card.classList.add('is-prev-1');
-          } else if (i === (currentIndex - 2 + cards.length) % cards.length) {
-            card.classList.add('is-prev-2');
-          } else if (i === (currentIndex - 3 + cards.length) % cards.length) {
-            card.classList.add('is-prev-3');
-          } else if (i === (currentIndex + 1) % cards.length) {
+          } else if (offset === 1) {
             card.classList.add('is-next-1');
-          } else if (i === (currentIndex + 2) % cards.length) {
+          } else if (offset === -2) {
+            card.classList.add('is-prev-2');
+          } else if (offset === 2) {
             card.classList.add('is-next-2');
-          } else if (i === (currentIndex + 3) % cards.length) {
+          } else if (offset === -3) {
+            card.classList.add('is-prev-3');
+          } else if (offset === 3) {
             card.classList.add('is-next-3');
+          } else if (offset === -4) {
+            card.classList.add('is-prev-4');
+          } else if (offset === 4) {
+            card.classList.add('is-next-4');
+          } else if (offset === -5) {
+            card.classList.add('is-prev-5');
+          } else if (offset === 5) {
+            card.classList.add('is-next-5');
+          } else {
+            card.classList.add('is-far');
           }
         });
       }
@@ -1307,9 +1356,6 @@
           startAutoPlay();
         }
       });
-
-      container.addEventListener('mouseenter', stopAutoPlay);
-      container.addEventListener('mouseleave', () => { if (!isGrid) startAutoPlay(); });
 
       updateStackClasses();
       startAutoPlay();
