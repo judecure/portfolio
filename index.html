@@ -728,30 +728,38 @@
     .lp-mail-link {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       font-weight: 400;
       letter-spacing: 0.04em;
       color: #121212;
       text-decoration: none;
       border-bottom: 1px solid #121212;
-      padding-bottom: 2px;
+      padding-bottom: 4px;
       margin-bottom: 14px;
       transition: opacity 0.25s ease, gap 0.25s ease;
     }
     .lp-mail-link:hover {
-      opacity: 0.65;
-      gap: 14px;
+      opacity: 0.72;
+      gap: 18px;
     }
     .lp-mail-arrow {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
+      font-size: 1.85rem;
+      font-weight: 500;
       line-height: 1;
+      display: inline-block;
+      animation: mailArrowPoint 1.5s ease-in-out infinite;
       transition: transform 0.25s ease;
     }
     .lp-mail-link:hover .lp-mail-arrow {
-      transform: translateX(3px);
+      transform: translateX(5px);
+      animation: none;
+    }
+    @keyframes mailArrowPoint {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
     }
     .lp-contact-outro {
       font-family: 'Cormorant Garamond', serif;
@@ -945,7 +953,10 @@
         font-size: 1.95rem;
       }
       .lp-mail-link {
-        font-size: 1.2rem;
+        font-size: 1.25rem;
+      }
+      .lp-mail-arrow {
+        font-size: 1.55rem;
       }
     }
 
@@ -1082,6 +1093,7 @@
       <div class="photo-card"><img src="images/J1.jpg" data-file="J1.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J12.jpg" data-file="J12.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/JJJ.jpeg" data-file="JJJ.jpeg" alt=""></div>
       <div class="photo-card"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
       <div class="photo-card"><img src="images/j13.jpg" data-file="j13.jpg" alt=""></div>
     </div>
@@ -1215,8 +1227,8 @@
     </p>
 
     <a href="mailto:cjude.ugc@gmail.com?subject=Collaboration%20UGC" class="lp-mail-link">
-      <span>cjude.ugc@gmail.com</span>
       <span class="lp-mail-arrow" aria-hidden="true">→</span>
+      <span>cjude.ugc@gmail.com</span>
     </a>
 
     <p class="lp-contact-outro">
