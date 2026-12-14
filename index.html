@@ -1089,11 +1089,11 @@
       <div class="photo-card"><img src="images/J4.jpg" data-file="J4.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J6.jpg" data-file="J6.jpg" alt=""></div>
       <div class="photo-card"><img src="images/JJJ.jpeg" data-file="JJJ.jpeg" alt=""></div>
-      <div class="photo-card"><img src="images/J1.jpg" data-file="J1.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/j13.jpg" data-file="j13.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J12.jpg" data-file="J12.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/j13.jpg" data-file="j13.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/J1.jpg" data-file="J1.jpg" alt=""></div>
     </div>
   </section>
 
@@ -1260,7 +1260,6 @@
 
   <script>
     (function() {
-      // Force le lancement automatique de la vidéo quand le navigateur l'autorise
       const ugcVideo = document.getElementById('ugcVideoPlayer');
       if (ugcVideo) {
         ugcVideo.muted = true;
@@ -1270,7 +1269,6 @@
         }
       }
 
-      // Chargement automatique des extensions locales + masquage si introuvable
       document.querySelectorAll('img[data-file]').forEach(function(img) {
         var rawFile = img.getAttribute('data-file');
         var dotIndex = rawFile.lastIndexOf('.');
@@ -1305,7 +1303,6 @@
         };
       });
 
-      // Carrousel photos + mode grille (glisser/cliquer gauche ou droite + défilement continu sans pause au survol)
       const toggleBtn = document.getElementById('toggleGridBtn');
       const container = document.getElementById('photoContainer');
       const cards = document.querySelectorAll('.photo-card');
@@ -1412,4 +1409,120 @@
       container.addEventListener('pointerup', endDrag);
       container.addEventListener('pointercancel', endDrag);
 
-      cards.forEach(function(card,
+      cards.forEach(function(card, index) {
+        card.addEventListener('click', function(e) {
+          if (isGrid) return;
+          if (hasSwiped) {
+            hasSwiped = false;
+            return;
+          }
+          const total = cards.length;
+          let offset = (index - currentIndex + total) % total;
+          if (offset > total / 2) {
+            offset -= total;
+          }
+          if (offset < 0) {
+            stepBackward();
+          } else {
+            stepForward();
+          }
+          startAutoPlay();
+          e.stopPropagation();
+        });
+      });
+
+      toggleBtn.addEventListener('click', function() {
+        isGrid = !isGrid;
+        if (isGrid) {
+          container.classList.remove('mode-stack');
+          container.classList.add('mode-grid');
+          toggleBtn.textContent = 'Masquer la grille';
+          stopAutoPlay();
+          cards.forEach(card => card.className = 'photo-card');
+        } else {
+          container.classList.remove('mode-grid');
+          container.classList.add('mode-stack');
+          toggleBtn.textContent = 'Afficher en grille';
+          updateStackClasses();
+          startAutoPlay();
+        }
+      });
+
+      updateStackClasses();
+      startAutoPlay();
+
+      const marqueeTrack = document.getElementById('marqueeTrack');
+      if (marqueeTrack) {
+        const baseGroup = marqueeTrack.querySelector('.lp-marquee-group');
+        if (baseGroup) {
+          marqueeTrack.innerHTML = '';
+          const groupWidth = baseGroup.getBoundingClientRect().width || 600;
+          const copiesNeeded = Math.max(4, Math.ceil((window.innerWidth * 2.5) / groupWidth));
+          const halfCount = Math.ceil(copiesNeeded / 2) * 2;
+          for (let i = 0; i < halfCount; i++) {
+            marqueeTrack.appendChild(baseGroup.cloneNode(true));
+          }
+          const halfWidth = marqueeTrack.scrollWidth / 2;
+          const styleSheet = document.createElement('style');
+          const duration = Math.max(12, halfWidth / 55);
+          styleSheet.textContent = `
+            @keyframes marqueeScrollLeft {
+              0% { transform: translate3d(0, 0, 0); }
+              100% { transform: translate3d(-${halfWidth}px, 0, 0); }
+            }
+            .lp-marquee-track {
+              animation-duration: ${duration}s;
+            }
+          `;
+          document.head.appendChild(styleSheet);
+        }
+      }
+
+      const section = document.getElementById('aboutSection');
+      const photoFrame = document.getElementById('judePhotoFrame');
+      const parallaxImg = document.getElementById('judeParallaxImg');
+      const revealItems = section.querySelectorAll('.reveal-scroll');
+      const tabBtns = section.querySelectorAll('.tab-btn');
+      const tabPanels = section.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabPanels.forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          const target = document.getElementById('tab-' + btn.getAttribute('data-tab'));
+          if (target) target.classList.add('active');
+        });
+      });
+
+      function handleScrollEffects() {
+        const rect = section.getBoundingClientRect();
+        const wh = window.innerHeight;
+        const isInViewport = rect.top < wh * 0.85 && rect.bottom > wh * 0.15;
+
+        if (isInViewport) {
+          photoFrame.classList.add('is-visible');
+          revealItems.forEach((item, index) => {
+            setTimeout(() => {
+              item.classList.add('is-visible');
+            }, index * 90);
+          });
+        } else {
+          photoFrame.classList.remove('is-visible');
+          revealItems.forEach(item => item.classList.remove('is-visible'));
+        }
+
+        if (rect.top < wh && rect.bottom > 0 && parallaxImg) {
+          const progress = (rect.top + rect.height / 2 - wh / 2) / (wh / 2);
+          const translateY = progress * -32;
+          const scale = 1.05 + Math.abs(progress) * 0.04;
+          parallaxImg.style.transform = `translateY(${translateY}px) scale(${scale})`;
+        }
+      }
+
+      window.addEventListener('scroll', handleScrollEffects, { passive: true });
+      handleScrollEffects();
+    })();
+  </script>
+</body>
+</html>
