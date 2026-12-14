@@ -728,7 +728,7 @@
     .lp-mail-link {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
       font-weight: 400;
@@ -738,28 +738,27 @@
       border-bottom: 1px solid #121212;
       padding-bottom: 4px;
       margin-bottom: 14px;
-      transition: opacity 0.25s ease, gap 0.25s ease;
+      transition: opacity 0.25s ease;
     }
     .lp-mail-link:hover {
       opacity: 0.72;
-      gap: 18px;
     }
     .lp-mail-arrow {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 500;
       line-height: 1;
       display: inline-block;
-      animation: mailArrowPoint 1.5s ease-in-out infinite;
+      animation: mailArrowPulse 1.5s ease-in-out infinite;
       transition: transform 0.25s ease;
     }
     .lp-mail-link:hover .lp-mail-arrow {
-      transform: translateX(5px);
+      transform: translateX(4px);
       animation: none;
     }
-    @keyframes mailArrowPoint {
+    @keyframes mailArrowPulse {
       0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(6px); }
+      50% { transform: translateX(5px); }
     }
     .lp-contact-outro {
       font-family: 'Cormorant Garamond', serif;
@@ -1089,11 +1088,10 @@
       <div class="photo-card"><img src="images/j8.jpg" data-file="j8.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J4.jpg" data-file="J4.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J6.jpg" data-file="J6.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/J10.jpg" data-file="J10.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/JJJ.jpeg" data-file="JJJ.jpeg" alt=""></div>
       <div class="photo-card"><img src="images/J1.jpg" data-file="J1.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J12.jpg" data-file="J12.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/JJJ.jpeg" data-file="JJJ.jpeg" alt=""></div>
       <div class="photo-card"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
       <div class="photo-card"><img src="images/j13.jpg" data-file="j13.jpg" alt=""></div>
     </div>
