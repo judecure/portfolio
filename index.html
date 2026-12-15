@@ -418,7 +418,7 @@
       transform: none;
     }
 
-    /* --- SECTION VIDÉOS --- */
+    /* --- SECTION VIDÉOS (FORMAT IPHONE COMPACT) --- */
     .lp-videos-section {
       max-width: 1160px;
       margin: 68px auto 20px;
@@ -442,24 +442,59 @@
       text-transform: uppercase;
       line-height: 1;
     }
-    .lp-video-frame {
-      display: inline-block;
-      background: transparent;
-      border: none;
-      outline: none;
-      box-shadow: none;
+    .iphone-frame {
+      position: relative;
+      width: 245px;
+      aspect-ratio: 9 / 19.5;
+      padding: 10px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, #2b2a29, #121212);
+      box-shadow:
+        0 18px 36px rgba(18, 18, 18, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-    .lp-video-frame video {
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      aspect-ratio: 9 / 16;
+    .iphone-notch {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 16px;
+      background-color: #121212;
+      border-radius: 999px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 27px;
+      overflow: hidden;
+      background-color: #0e0e0e;
+    }
+    .iphone-screen video {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      background: transparent;
+      display: block;
       border: none;
       outline: none;
-      box-shadow: none;
+    }
+    .iphone-home-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 76px;
+      height: 3.5px;
+      border-radius: 999px;
+      background-color: rgba(250, 249, 246, 0.75);
+      z-index: 4;
+      pointer-events: none;
     }
 
     /* --- BANDEAU NOIR FIN DÉFILANT --- */
@@ -995,6 +1030,24 @@
       .lp-videos-title {
         font-size: 1.9rem;
       }
+      .iphone-frame {
+        width: 205px;
+        padding: 8px;
+        border-radius: 30px;
+      }
+      .iphone-notch {
+        top: 12px;
+        width: 56px;
+        height: 13px;
+      }
+      .iphone-screen {
+        border-radius: 23px;
+      }
+      .iphone-home-bar {
+        bottom: 12px;
+        width: 64px;
+        height: 3px;
+      }
       .lp-marquee-strip {
         margin-top: 40px;
         margin-bottom: 36px;
@@ -1088,9 +1141,9 @@
       <div class="photo-card"><img src="images/J1.jpg" data-file="J1.jpg" alt=""></div>
       <div class="photo-card"><img src="images/j13.jpg" data-file="j13.jpg" alt=""></div>
       <div class="photo-card"><img src="images/J12.jpg" data-file="J12.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
-      <div class="photo-card"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
       <div class="photo-card"><img src="images/JJJ.jpeg" data-file="JJJ.jpeg" alt=""></div>
+      <div class="photo-card"><img src="images/J11.jpg" data-file="J11.jpg" alt=""></div>
+      <div class="photo-card"><img src="images/J7.jpg" data-file="J7.jpg" alt=""></div>
     </div>
   </section>
 
@@ -1100,13 +1153,17 @@
       <h2 class="lp-videos-title">VIDÉOS</h2>
     </div>
 
-    <div class="lp-video-frame">
-      <video id="ugcVideoPlayer" autoplay loop muted playsinline preload="auto">
-        <source src="images/vidjude.MP4" type="video/mp4">
-        <source src="images/vidjude.mp4" type="video/mp4">
-        <source src="vidjude.MP4" type="video/mp4">
-        <source src="vidjude.mp4" type="video/mp4">
-      </video>
+    <div class="iphone-frame" aria-label="Aperçu vidéo au format iPhone">
+      <span class="iphone-notch" aria-hidden="true"></span>
+      <div class="iphone-screen">
+        <video id="ugcVideoPlayer" autoplay loop muted playsinline preload="auto">
+          <source src="images/vidjude.MP4" type="video/mp4">
+          <source src="images/vidjude.mp4" type="video/mp4">
+          <source src="vidjude.MP4" type="video/mp4">
+          <source src="vidjude.mp4" type="video/mp4">
+        </video>
+      </div>
+      <span class="iphone-home-bar" aria-hidden="true"></span>
     </div>
   </section>
 
