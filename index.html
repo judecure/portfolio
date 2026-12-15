@@ -1253,7 +1253,7 @@
     <div class="iphone-frame" aria-label="Aperçu vidéo au format iPhone">
       <span class="iphone-notch" aria-hidden="true"></span>
       <div class="iphone-screen">
-        <video id="ugcVideoPlayer" autoplay loop muted playsinline preload="auto">
+        <video id="ugcVideoPlayer" autoplay loop muted playsinline webkit-playsinline preload="auto">
           <source src="images/vidjude.MP4" type="video/mp4">
           <source src="images/vidjude.mp4" type="video/mp4">
           <source src="vidjude.MP4" type="video/mp4">
@@ -1438,11 +1438,34 @@
 
       const ugcVideo = document.getElementById('ugcVideoPlayer');
       if (ugcVideo) {
-        ugcVideo.muted = true;
-        const playPromise = ugcVideo.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(function() {});
+        function ensureLoopAndPlay() {
+          ugcVideo.muted = true;
+          ugcVideo.defaultMuted = true;
+          ugcVideo.loop = true;
+          ugcVideo.playsInline = true;
+          ugcVideo.setAttribute('muted', '');
+          ugcVideo.setAttribute('playsinline', '');
+          ugcVideo.setAttribute('webkit-playsinline', '');
+          ugcVideo.setAttribute('loop', '');
+          const playPromise = ugcVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function() {});
+          }
         }
+
+        ensureLoopAndPlay();
+        ugcVideo.addEventListener('canplay', ensureLoopAndPlay);
+        ugcVideo.addEventListener('loadedmetadata', ensureLoopAndPlay);
+        ugcVideo.addEventListener('ended', function() {
+          ugcVideo.currentTime = 0;
+          ensureLoopAndPlay();
+        });
+        document.addEventListener('visibilitychange', function() {
+          if (!document.hidden) ensureLoopAndPlay();
+        });
+        ['touchstart', 'pointerdown', 'scroll'].forEach(function(evt) {
+          window.addEventListener(evt, ensureLoopAndPlay, { passive: true });
+        });
       }
 
       document.querySelectorAll('img[data-file]').forEach(function(img) {
