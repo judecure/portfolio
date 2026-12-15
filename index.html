@@ -443,18 +443,18 @@
       line-height: 1;
     }
     .lp-video-frame {
-      width: 100%;
-      max-width: 860px;
+      display: inline-block;
       background: transparent;
       border: none;
       outline: none;
       box-shadow: none;
-      overflow: hidden;
     }
     .lp-video-frame video {
-      width: 100%;
-      max-height: 540px;
       display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      aspect-ratio: 9 / 16;
       object-fit: cover;
       background: transparent;
       border: none;
@@ -994,9 +994,6 @@
       }
       .lp-videos-title {
         font-size: 1.9rem;
-      }
-      .lp-video-frame video {
-        max-height: 360px;
       }
       .lp-marquee-strip {
         margin-top: 40px;
