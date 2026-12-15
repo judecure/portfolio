@@ -272,10 +272,13 @@
       text-transform: uppercase;
       line-height: 1;
       margin-bottom: 18px;
+      color: #121212;
     }
     .btn-toggle-grid {
       border: 1px solid #121212;
       background: transparent;
+      color: #121212;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       padding: 8px 20px;
       border-radius: 40px;
       font-size: 0.65rem;
@@ -284,8 +287,13 @@
       cursor: pointer;
       transition: all 0.3s ease;
       outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .btn-toggle-grid:hover {
+    .btn-toggle-grid:hover,
+    .btn-toggle-grid:focus,
+    .btn-toggle-grid:active {
       background-color: #121212;
       color: #ffffff;
     }
@@ -444,6 +452,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       line-height: 1;
+      color: #121212;
     }
     .iphone-frame {
       position: relative;
@@ -616,6 +625,7 @@
       letter-spacing: 0.06em;
       line-height: 1;
       margin-bottom: 24px;
+      color: #121212;
     }
     .about-tabs {
       display: flex;
@@ -638,6 +648,8 @@
       cursor: pointer;
       transition: color 0.3s ease;
       outline: none;
+      -webkit-appearance: none;
+      appearance: none;
     }
     .tab-btn::after {
       content: "";
@@ -1026,6 +1038,11 @@
       .lp-photo-title {
         font-size: 2rem;
         line-height: 1.08;
+      }
+      .btn-toggle-grid {
+        color: #121212;
+        border-color: #121212;
+        background-color: transparent;
       }
       .photo-display-container {
         height: 330px;
